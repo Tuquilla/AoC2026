@@ -1,4 +1,5 @@
 #pragma once
 #include <string>
+#include <vector>
 
-void readInput(const std::string& inputFile);
+std::vector<std::string> readInput(const std::string& inputFile);
