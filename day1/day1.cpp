@@ -1,6 +1,5 @@
 #include <iostream>
 #include "../utils/input_reader.h"
-#include <map>
 using namespace std;
 
 struct lineCounter {
