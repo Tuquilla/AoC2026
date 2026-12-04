@@ -12,7 +12,6 @@ bool comp(const lineCounter& a, const lineCounter& b) {
 }
 
 int main() {
-
   std::vector<std::string> input_data = readInput("../day1/input.txt");
 
   // Part 1
