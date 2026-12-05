@@ -71,6 +71,25 @@ int funcSelector(int number, std::string command) {
     }
 }
 
+void recursive(std::vector<std::string> &commands, int number, std::set<int> &result) {
+    if (9999 - number < 0) {
+        // number is bigger than 4 digits
+        return;
+    }
+    // return if number already exists in set to prevent e.g. 10, 20, 10, 20, ...
+    if (result.contains(number)) {
+        return;
+    }
+    for (auto command : commands) {
+        result.insert(number);
+        int new_number = funcSelector(number, command);
+        if (number == new_number) {
+            continue;
+        }
+        recursive(commands, new_number, result);
+    }
+}
+
 int main() {
     std::vector<std::string> input_data = readInput("../day5/input.txt");
     std::stringstream ss(input_data.at(0));
@@ -80,7 +99,6 @@ int main() {
     while (getline(ss, token, ' ')) {
         token.erase(std::find(token.begin(), token.end(), '['));
         token.erase(std::find(token.begin(), token.end(), ']'));
-        std::cout << token << std::endl;
         commands.push_back(token);
     }
 
@@ -99,11 +117,14 @@ int main() {
         }
     }
 
-    for (auto& number : result) {
-        std::cout << number << std::endl;
-    }
     std:: cout << "Sum of number: " << std::reduce(result.begin(), result.end()) << std::endl;
 
     // Part 2
-    
+    bool repeat = true;
+    std::set<int> result_part2 = {};
+    int number = 0;
+    recursive(commands, number, result_part2);
+
+    std::cout << "Sum of number for part 2: " << std::reduce(result_part2.begin(), result_part2.end()) << std::endl;
 }
+
