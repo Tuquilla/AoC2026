@@ -12,20 +12,20 @@ class Coord:
 
 data_points = {}
 
-def recursive_file_out(data_points: dict, coord: Coord) -> Coord:
+def recursive_fill(data_points: dict, coord: Coord) -> Coord:
 
     # break condition
     if coord.x != 0 and coord.y != 0:
         return coord
 
     if coord.coord_from != '':
-        coord_new = recursive_file_out(data_points, data_points[coord.coord_from])
+        coord_new = recursive_fill(data_points, data_points[coord.coord_from])
         coord.x = coord_new.x + coord.coord_x_from
         coord.y = coord_new.y + coord.coord_y_from
 
     if coord.between_1 != '' and coord.between_2 != '':
-        coord_new_1 = recursive_file_out(data_points, data_points[coord.between_1])
-        coord_new_2 = recursive_file_out(data_points, data_points[coord.between_2])
+        coord_new_1 = recursive_fill(data_points, data_points[coord.between_1])
+        coord_new_2 = recursive_fill(data_points, data_points[coord.between_2])
         coord.x = (coord_new_1.x + coord_new_2.x) / 2
         coord.y = (coord_new_1.y + coord_new_2.y) / 2
 
@@ -79,5 +79,5 @@ with open('input.txt') as f:
             data_points[words[0]] = coord
 
 # Part 1
-recursive_file_out(data_points, data_points['SHOVEL'])
+recursive_fill(data_points, data_points['SHOVEL'])
 print(f"Location of shovel: x={int(data_points['SHOVEL'].x)}, y={int(data_points['SHOVEL'].y)}")
