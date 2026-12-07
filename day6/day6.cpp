@@ -36,8 +36,6 @@ int main() {
     }
 
     std::map<int, std::set<int>> lights {};
-
-
     while (!input.empty()) {
         lights.clear();
         for (auto& line : input) {
@@ -97,13 +95,11 @@ int main() {
             first++;
         }
     }
-
-    for (auto& input : input_part2) {
-        for (auto& light : input.second) {
-            if (light == 3) {
-                std::cout << ", connected_lights: " << light;
-            }
+    std::map<int, std::set<int>> lights_part2 {};
+    for (auto& line : input_part2) {
+        for (auto connected_light: line.second) {
+            lights_part2[line.first].insert(connected_light);
+            lights_part2[connected_light].insert(line.first);
         }
-        std::cout << std::endl;
     }
 }
