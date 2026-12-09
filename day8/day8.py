@@ -34,5 +34,17 @@ with open('test_input.txt') as f:
 
         
 # Part 1
-password = recursvie(seed, start, length, step)
-print(f'Password is {password}')
+# seed_part2 = seed
+# password = recursvie(seed, start, length, step)
+# print(f'Password is {password}')
+
+# Part 2
+seed_length = len(seed)
+step = 1
+while seed_length < (start + length):
+    substring = seed[step-1:2*step-1]
+    seed += substring[::-1]
+    seed_length += step
+    step += 1
+
+print(f'Password is: {seed[start-1:start-1+length]}')
