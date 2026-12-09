@@ -1,10 +1,18 @@
 seed: str
 start: int
 length: int
+step = 1
 
-def recursvie(seed: str, start: int):
-    if len(seed) >= start:
-        return seed
+def recursvie(seed: str, start: int, length: int, step: int) -> str:
+    if len(seed) >= (start + length):
+        return seed[start-1:start-1+length]
+
+    for i in range((2 * step)-2, step-2, -1):
+        seed += seed[i]
+    step += 1
+
+    return recursvie(seed, start, length, step)
+
 
 with open('test_input.txt') as f:
     s = f.readlines()
@@ -26,3 +34,5 @@ with open('test_input.txt') as f:
 
         
 # Part 1
+password = recursvie(seed, start, length, step)
+print(f'Password is {password}')
