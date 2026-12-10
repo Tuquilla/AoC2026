@@ -28,3 +28,8 @@ add_executable(day6
         day6/day6.cpp
         ${UTILS}
 )
+
+add_executable(day10
+        day10/day10.cpp
+        ${UTILS}
+)
